@@ -32,8 +32,6 @@ The design follows two skills:
 | Library | `bun add github:TiagoJacinto/pr-risk#v0.1.0`, then `import { assess, settingsFrom } from "pr-risk"` |
 | GitHub Action | `uses: TiagoJacinto/pr-risk@v0.1.0` in a `pull_request` workflow; outputs `risk` and `merger` |
 
-**Private repository.** Workflows, Docker builds and other accounts' repositories can't fetch it without a token. In particular, the GitHub Action works only for repositories that this repository allows under Settings → Actions → Access.
-
 ## Settings
 
 A repository's `.pr-risk.json` replaces any top-level key of [`DEFAULTS`](src/config.mjs). It is always read from the **base** branch, never from the head, so a pull request cannot loosen its own gate.
