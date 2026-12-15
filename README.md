@@ -15,7 +15,7 @@ choose-model also imports risk-rating, for its task need, its eligibility rules 
 npx skills add TiagoJacinto/risk-skills -g --skill risk-rating --skill pr-risk
 ```
 
-A skill that imports risk-rating needs it installed in the same skills folder: risk-rating loads from `../../risk-rating/scripts/` relative to the importing file. Skills have no dependency mechanism, so each consumer imports it through a single `risk-rating.mjs`. That file fails with the install command above when risk-rating is missing. See [pr-risk's](skills/pr-risk/src/risk-rating.mjs) for an example.
+A skill that imports risk-rating needs it installed in the same skills folder: risk-rating loads from `../../risk-rating/scripts/` relative to the importing file. Skills have no dependency mechanism, so each consumer imports `../../risk-rating/scripts/index.mjs` directly, as [pr-risk's assess.mjs](skills/pr-risk/src/assess.mjs) does. When risk-rating is missing, Node reports that path as not found: install it with the command above.
 
 ## Other uses
 

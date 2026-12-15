@@ -3,7 +3,7 @@
 import { OUTCOMES } from "./config.mjs";
 import { maxLevel } from "./facts.mjs";
 import { DIMENSIONS } from "./questions.mjs";
-import { LEVELS, describe, factsUsed, match, worstFirst } from "./risk-rating.mjs";
+import { LEVELS, describe, factsUsed, match, worstFirst } from "../../risk-rating/scripts/index.mjs";
 
 const levelOf = (score, thresholds) => (score >= thresholds.high ? "high" : score >= thresholds.medium ? "medium" : "low");
 

@@ -15,7 +15,7 @@ The single home of risk-rating logic. Skills import it; none restates or copies 
 
 **Print the rubric** instead of restating it: `node ~/.agents/skills/risk-rating/scripts/cli.mjs rubric`.
 
-**Import it from another skill** installed beside this one: from `<skill>/<dir>/x.mjs`, load `../../risk-rating/scripts/index.mjs`. Give the skill one `risk-rating.mjs` that does the import and fails with the install command when this skill is missing, as choose-model's and pr-risk's do.
+**Import it from another skill** installed beside this one: from `<skill>/<dir>/x.mjs`, load `../../risk-rating/scripts/index.mjs`. Import it directly from each file that needs it, with no wrapper module, as choose-model and pr-risk do.
 
 **Change it here only**, in [TiagoJacinto/risk-skills](https://github.com/TiagoJacinto/risk-skills), then run every consumer's tests: choose-model sends `DANGER` and `ONE_WAY` word for word to its decision models.
 

@@ -1,7 +1,7 @@
 // The five dimensions of merge risk and the question a reviewing model answers for each, with concrete levels.
 // Categories after warpdotdev/common-skills merge-risk. Impact and rollback use risk-rating's rubric (DANGER, ONE_WAY);
 // print the whole set with `pr-risk questions` instead of restating it.
-import { DANGER, LEVELS, ONE_WAY } from "./risk-rating.mjs";
+import { DANGER, LEVELS, ONE_WAY } from "../../risk-rating/scripts/index.mjs";
 
 export { LEVELS };
 

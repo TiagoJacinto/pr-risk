@@ -1,6 +1,6 @@
 {
   "name": "risk-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Risk-rating skills for agents: the shared risk rubric and scoring (risk-rating), and pull request merge risk (pr-risk).",
   "type": "module",
