@@ -1,0 +1,14 @@
+{
+  "name": "pr-risk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Decide a pull request's merge risk, and whether an agent or a person merges it, from facts and a cross-family judgment.",
+  "type": "module",
+  "exports": "./src/index.mjs",
+  "bin": { "pr-risk": "src/cli.mjs" },
+  "files": ["src", "SKILL.md", "action.yml"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

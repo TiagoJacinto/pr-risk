@@ -1,0 +1,35 @@
+name: pr-risk
+description: Assess a pull request's merge risk and who may merge it; writes the result to the job summary.
+inputs:
+  judgments:
+    description: Path to a judgments JSON file (see `pr-risk questions`). Without it, the facts alone are assessed.
+    required: false
+    default: ""
+  github-token:
+    description: Token that can read the pull request, its checks and the base's .pr-risk.json.
+    required: false
+    default: ${{ github.token }}
+outputs:
+  risk:
+    description: low, medium or high
+    value: ${{ steps.assess.outputs.risk }}
+  merger:
+    description: agent, person or blocked
+    value: ${{ steps.assess.outputs.merger }}
+runs:
+  using: composite
+  steps:
+    - id: assess
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR: ${{ github.event.pull_request.number }}
+        REPO: ${{ github.repository }}
+        JUDGMENTS: ${{ inputs.judgments }}
+      run: |
+        set -euo pipefail
+        args=(assess --pr "$PR" -R "$REPO")
+        if [ -n "$JUDGMENTS" ]; then args+=(--judgments "$JUDGMENTS"); fi
+        node "$GITHUB_ACTION_PATH/src/cli.mjs" "${args[@]}" > "$RUNNER_TEMP/pr-risk.json"
+        node "$GITHUB_ACTION_PATH/src/cli.mjs" "${args[@]}" --format md >> "$GITHUB_STEP_SUMMARY"
+        node -e 'const r=require(process.argv[1]); console.log(`risk=${r.risk}\nmerger=${r.merger}`)' "$RUNNER_TEMP/pr-risk.json" >> "$GITHUB_OUTPUT"
