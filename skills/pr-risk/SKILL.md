@@ -7,7 +7,7 @@ description: Decide a pull request's merge risk and whether an agent or a person
 
 `pr-risk` reads facts from the diff, the checks and the commits, combines them with a judgment by a model of another family, and says who may merge: an agent, a person, or nobody yet. The rules live in its code and in the repository's `.pr-risk.json` **on the base branch**. Never restate them; print them with `pr-risk rules`.
 
-Below, `pr-risk` means `node ~/.agents/skills/pr-risk/src/cli.mjs`.
+Below, `pr-risk` means `node ~/.agents/skills/pr-risk/src/cli.mjs`. It needs the risk-rating skill installed beside it, which holds the shared rubric and scoring; if it is missing, the command says how to install it.
 
 1. **Facts.** Run `pr-risk assess --pr <n> -R <owner/name> --format md`. Without a judgment every dimension counts as high, so the merger is a person; "Facts alone" is what the facts prove. Note `facts.authorFamilies` (run with `--format json` to see it).
 2. **Judgment, by another family.** The judging model must come from a family that is not in `authorFamilies`.

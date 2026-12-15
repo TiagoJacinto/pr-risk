@@ -30,6 +30,6 @@ runs:
         set -euo pipefail
         args=(assess --pr "$PR" -R "$REPO")
         if [ -n "$JUDGMENTS" ]; then args+=(--judgments "$JUDGMENTS"); fi
-        node "$GITHUB_ACTION_PATH/src/cli.mjs" "${args[@]}" > "$RUNNER_TEMP/pr-risk.json"
-        node "$GITHUB_ACTION_PATH/src/cli.mjs" "${args[@]}" --format md >> "$GITHUB_STEP_SUMMARY"
+        node "$GITHUB_ACTION_PATH/skills/pr-risk/src/cli.mjs" "${args[@]}" > "$RUNNER_TEMP/pr-risk.json"
+        node "$GITHUB_ACTION_PATH/skills/pr-risk/src/cli.mjs" "${args[@]}" --format md >> "$GITHUB_STEP_SUMMARY"
         node -e 'const r=require(process.argv[1]); console.log(`risk=${r.risk}\nmerger=${r.merger}`)' "$RUNNER_TEMP/pr-risk.json" >> "$GITHUB_OUTPUT"

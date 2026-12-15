@@ -1,6 +1,5 @@
-// The library entry point: everything a caller may import.
-export { assess, combine } from "./assess.mjs";
-export { describe, match } from "./conditions.mjs";
+// The library entry point: everything a caller may import. The shared rubric, scoring and conditions are risk-rating's.
+export { assess, combine, words } from "./assess.mjs";
 export { DEFAULTS, OUTCOMES, settingsFrom } from "./config.mjs";
 export { parseUnifiedDiff } from "./diff.mjs";
 export { checksState, diffFacts, familiesIn, pullRequestFacts, tierOf } from "./facts.mjs";

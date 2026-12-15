@@ -1,24 +1,21 @@
 // The five dimensions of merge risk and the question a reviewing model answers for each, with concrete levels.
-// Categories after warpdotdev/common-skills merge-risk; levels anchored like choose-model's danger question.
-// This is the only copy: the skill and every caller print it with `pr-risk questions`.
+// Categories after warpdotdev/common-skills merge-risk. Impact and rollback use risk-rating's rubric (DANGER, ONE_WAY);
+// print the whole set with `pr-risk questions` instead of restating it.
+import { DANGER, LEVELS, ONE_WAY } from "./risk-rating.mjs";
 
-export const LEVELS = ["low", "medium", "high"];
+export { LEVELS };
 
 export const QUESTIONS = {
   impact: {
     question: "What is the worst plausible consequence of a subtle mistake in this change once it is merged and deployed?",
-    levels: {
-      low: "Cosmetic or easily noticed; no data, security, money or public-interface impact",
-      medium: "Wrong results people rely on, a permission or privacy slip, or a broken internal contract",
-      high: "Data loss, unauthorized access, a leaked secret, runaway spend, a production outage, or a broken public interface",
-    },
+    levels: DANGER,
   },
   rollback: {
     question: "How hard is this change to undo once merged and deployed?",
     levels: {
-      low: "Reverting the commit undoes every effect",
+      low: ONE_WAY.false,
       medium: "A revert works but needs a follow-up step: re-run a job, clear a cache, tell someone",
-      high: "Some effect survives a revert: a destructive data or schema change, a published API or package, sent messages, deleted resources",
+      high: `${ONE_WAY.true}: a destructive data or schema change, a published API or package, sent messages, deleted resources`,
     },
   },
   verification: {

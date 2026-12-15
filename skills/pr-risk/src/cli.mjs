@@ -4,8 +4,7 @@
 // pr-risk rules     [--config <file>]   the active floors and merge rules, in words
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { assess } from "./assess.mjs";
-import { describe } from "./conditions.mjs";
+import { assess, words } from "./assess.mjs";
 import { settingsFrom } from "./config.mjs";
 import { toMarkdown } from "./format.mjs";
 import { questionsMarkdown } from "./questions.mjs";
@@ -53,10 +52,10 @@ function rulesCommand() {
     `An agent may merge up to ${settings.agentClears} risk. Unclassified paths are ${settings.paths.default} risk.`,
     "",
     "Floors (a dimension is at least this level):",
-    ...settings.floors.map((f) => `- ${f.dimension} ≥ ${f.level} when ${describe(f.when)}: ${f.because}`),
+    ...settings.floors.map((f) => `- ${f.dimension} ≥ ${f.level} when ${words(f.when)}: ${f.because}`),
     "",
     "Merge rules (the most restrictive outcome wins):",
-    ...settings.rules.map((r) => `- ${r.outcome} when ${describe(r.when)}: ${r.because}`),
+    ...settings.rules.map((r) => `- ${r.outcome} when ${words(r.when)}: ${r.because}`),
   ].join("\n");
 }
 

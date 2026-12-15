@@ -1,60 +1,33 @@
-# pr-risk
+# risk-skills
 
-Decides a pull request's merge risk (low, medium, high) and who may merge it: an agent, a person, or nobody yet. One copy of the logic, used as a skill, a command, a library and a GitHub Action.
+The skills in this repository rate risk for agents. All risk-rating logic lives in one place, and every other skill imports it from there.
 
-## How it decides
+| Skill | What it is |
+| --- | --- |
+| [risk-rating](skills/risk-rating/SKILL.md) | **The shared core.** It holds the rubric (`DANGER` levels and `ONE_WAY`), `worstFirst` scoring, and rules as data (`match` / `describe`). It is the only copy of each. |
+| [pr-risk](skills/pr-risk/SKILL.md) | A pull request's merge risk, and whether an agent or a person may merge it. It is built on risk-rating. |
 
-1. **Facts**, computed from the diff, the checks and the commits, with no model involved:
-   - the risk tier of every changed path;
-   - one-way steps, such as a destructive schema change;
-   - removed or skipped tests;
-   - whether code changed without a test;
-   - the check state;
-   - draft, conflict or stale head;
-   - the authors' model families, from `Co-Authored-By` trailers.
-2. **A judgment** by a model of another family, rating five dimensions: impact, rollback, verification, detection and alignment. `pr-risk questions` prints the only copy of the questions.
-3. **Floors.** Facts set a minimum level for a dimension. A judgment can raise a dimension but never lower it below its floor.
-4. **Worst first, not an average.** The worst dimension sets the score, and the other dimensions pull it down only slightly. A one-way step therefore stays high risk however small and well tested the change is.
-5. **Merge rules.** Each rule is a condition with an outcome. The most restrictive outcome among the matching rules and the risk decides the merger. Failing checks block. Removed tests, a one-way step, or a reviewer from the authors' family send the change to a person.
+choose-model also imports risk-rating, for its task need, its eligibility rules and the danger and one-way questions it sends to its decision models.
 
-`pr-risk rules` prints the active floors and rules in words, generated from the same data the code uses.
+## Install
 
-The design follows two skills:
-- [merge-risk](https://skills.sh/warpdotdev/common-skills/merge-risk) for the categories;
-- choose-model for worst-first scoring, rules as data, ratings split between facts and judgment, and treating unknowns as risky.
+```bash
+npx skills add TiagoJacinto/risk-skills -g --skill risk-rating --skill pr-risk
+```
 
-## Use
+A skill that imports risk-rating needs it installed in the same skills folder: risk-rating loads from `../../risk-rating/scripts/` relative to the importing file. Skills have no dependency mechanism, so each consumer imports it through a single `risk-rating.mjs`. That file fails with the install command above when risk-rating is missing. See [pr-risk's](skills/pr-risk/src/risk-rating.mjs) for an example.
+
+## Other uses
 
 | Where | How |
 | --- | --- |
-| Agents (skill) | `npx skills add TiagoJacinto/pr-risk -g`, then follow [SKILL.md](SKILL.md) |
-| Command | `node src/cli.mjs assess --pr 123 -R owner/name [--judgments j.json] [--format md]`, or `--base origin/main` for a local branch |
-| Library | `bun add github:TiagoJacinto/pr-risk#v0.1.0`, then `import { assess, settingsFrom } from "pr-risk"` |
-| GitHub Action | `uses: TiagoJacinto/pr-risk@v0.1.0` in a `pull_request` workflow; outputs `risk` and `merger` |
+| Library | `bun add github:TiagoJacinto/risk-skills#v0.2.0`, then `import { worstFirst } from "risk-skills/risk-rating"` or `import { assess } from "risk-skills/pr-risk"` |
+| GitHub Action | `uses: TiagoJacinto/risk-skills@v0.2.0` in a `pull_request` workflow. It runs pr-risk and outputs `risk` and `merger` |
 
-## Settings
+## Change the shared core
 
-A repository's `.pr-risk.json` replaces any top-level key of [`DEFAULTS`](src/config.mjs). It is always read from the **base** branch, never from the head, so a pull request cannot loosen its own gate.
+Change risk-rating here only. Then run this repository's tests (`npm test`) and those of every consumer, choose-model included: `node --test ~/.agents/skills/choose-model/scripts/*.test.mjs`.
 
-| Key | What it sets |
-| --- | --- |
-| `paths` | Globs per level. A path takes the highest level of any glob it matches, so a broad glob at a higher level overrides a narrow one at a lower level. Unlisted paths get `default`, which is `high` by default |
-| `oneWay` | Rules that mark a one-way step |
-| `tests` | Which paths are tests, and how test declarations and skips look |
-| `agentClears` | The highest risk an agent may merge |
-| `floors` | Fact conditions that set a dimension's minimum level |
-| `rules` | Fact conditions that set the merger |
-| `levels`, `thresholds`, `relations` | The scoring |
+choose-model sends `DANGER` and `ONE_WAY` word for word to its decision models. If those texts change, re-run its decision-model evaluation.
 
-[examples/prumod-factories.pr-risk.json](examples/prumod-factories.pr-risk.json) is a draft for prumod/factories.
-
-## Calibrate
-
-The scoring numbers are starting guesses. To tune them:
-1. Record each assessment.
-2. Seven days after each merge, record the outcome: a revert, an incident, or a follow-up fix.
-3. Change `relations` and `thresholds` until high-risk verdicts predict bad outcomes and low-risk verdicts don't.
-
-## Develop
-
-`npm test` runs the tests on Node 22 or later. There are no dependencies.
+There are no dependencies. The tests run on Node 22 or later.

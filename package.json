@@ -1,14 +1,17 @@
 {
-  "name": "pr-risk",
-  "version": "0.1.0",
+  "name": "risk-skills",
+  "version": "0.2.0",
   "private": true,
-  "description": "Decide a pull request's merge risk, and whether an agent or a person merges it, from facts and a cross-family judgment.",
+  "description": "Risk-rating skills for agents: the shared risk rubric and scoring (risk-rating), and pull request merge risk (pr-risk).",
   "type": "module",
-  "exports": "./src/index.mjs",
-  "bin": { "pr-risk": "src/cli.mjs" },
-  "files": ["src", "SKILL.md", "action.yml"],
+  "exports": {
+    "./risk-rating": "./skills/risk-rating/scripts/index.mjs",
+    "./pr-risk": "./skills/pr-risk/src/index.mjs"
+  },
+  "bin": { "pr-risk": "skills/pr-risk/src/cli.mjs" },
+  "files": ["skills", "action.yml"],
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"skills/*/test/*.test.mjs\""
   }
 }
